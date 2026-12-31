@@ -746,6 +746,25 @@ tournament:
         teams_count: "teams"
         incomplete_team_badge: "Incomplete team"
 
+    messages:
+        title: "Contact players"
+        recipient_count: "%count% recipient|%count% recipients"
+        without_email_count: "%count% player without an email address will not receive the message|%count% players without an email address will not receive the message"
+        opted_out_count: "%count% player turned off email notifications and will not receive the message|%count% players turned off email notifications and will not receive the message"
+        remaining: "Messages left: %remaining% of %limit% per 24 hours"
+        subject_label: "Subject"
+        body_label: "Message"
+        usage_notice: "Plain text only. For information about this tournament only."
+        reply_to_label: "Let players reply to me by email"
+        reply_to_help: "Your address (%email%) will be visible to all recipients."
+        send: "Send"
+        confirm: "Send this message to %count% player?|Send this message to %count% players?"
+        history: "Sent messages"
+        history_empty: "No messages sent yet."
+        subject_required: "The subject is required."
+        body_required: "The message is required."
+        too_long: "This text cannot exceed {{ limit }} characters."
+
     wizard:
         step: "Step %current% of %total%"
         back: "Back"
@@ -1351,6 +1370,12 @@ email:
         subject: "New round - %tournament%"
         body: "A new round has just started. Check your pairings."
 
+    tournament_message:
+        intro: "%sender% is writing to you about the tournament %tournament%:"
+        view_tournament: "View the tournament"
+        can_reply: "You can reply to this email to write to its sender."
+        why: "You are receiving this email because you are registered for this tournament. You can turn off emails in your notification preferences."
+
     password_reset:
         subject: "Reset your password"
         body: "Click the link below to reset your password."
@@ -1401,6 +1426,7 @@ flash:
         alert_check_complete: "Verification complete. No issues detected."
         message_sent: "Message sent to %count% organizer(s)."
         message_sent_to_user: "Message sent to %pseudo%."
+        tournament_message_sent: "Message being sent to %count% player.|Message being sent to %count% players."
         registrations_closed: "Registrations are closed."
         registrations_reopened: "Registrations are reopened."
         checkin_success: "Your attendance has been confirmed!"
@@ -1415,6 +1441,9 @@ flash:
         player_registration_updated: "%s's registration has been updated."
 
     error:
+        tournament_message:
+            limit_reached: "Limit reached: %limit% messages per tournament per 24 hours."
+            no_recipient: "No registered player can receive emails."
         tournament_not_found: "Tournament not found."
         registration_failed: "Registration failed."
         unregistration_failed: "Unregistration failed."
@@ -1779,6 +1808,7 @@ legal:
             account: "User account management"
             tournament: "Tournament and registration management"
             notifications: "Sending notifications (reminders, results)"
+            organizer_messages: "Messages from the organizer to registered players about the tournament"
             security: "Security and fraud prevention"
             basis_contract: "Contract execution"
             basis_consent: "Consent"

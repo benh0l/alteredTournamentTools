@@ -31,6 +31,10 @@ services:
         arguments:
             $fromAddress: '%env(MAILER_FROM_ADDRESS)%'
 
+    App\MessageHandler\SendTournamentPlayerEmailHandler:
+        arguments:
+            $fromAddress: '%env(MAILER_FROM_ADDRESS)%'
+
     App\Service\Admin\SystemHealthService:
         arguments:
             $mercureHubUrl: '%env(default::MERCURE_PUBLIC_URL)%'

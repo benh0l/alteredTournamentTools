@@ -749,6 +749,25 @@ tournament:
         teams_count: "équipes"
         incomplete_team_badge: "Équipe incomplète"
 
+    messages:
+        title: "Contacter les joueurs"
+        recipient_count: "%count% destinataire|%count% destinataires"
+        without_email_count: "%count% joueur sans adresse email ne recevra pas le message|%count% joueurs sans adresse email ne recevront pas le message"
+        opted_out_count: "%count% joueur a désactivé les notifications par email et ne recevra pas le message|%count% joueurs ont désactivé les notifications par email et ne recevront pas le message"
+        remaining: "Envois restants : %remaining% sur %limit% par 24 heures"
+        subject_label: "Sujet"
+        body_label: "Message"
+        usage_notice: "Texte simple uniquement. Réservé aux informations liées à ce tournoi."
+        reply_to_label: "Permettre aux joueurs de me répondre par email"
+        reply_to_help: "Votre adresse (%email%) sera visible par tous les destinataires."
+        send: "Envoyer"
+        confirm: "Envoyer ce message à %count% joueur ?|Envoyer ce message à %count% joueurs ?"
+        history: "Messages envoyés"
+        history_empty: "Aucun message envoyé pour le moment."
+        subject_required: "Le sujet est requis."
+        body_required: "Le message est requis."
+        too_long: "Ce texte ne peut pas dépasser {{ limit }} caractères."
+
     wizard:
         step: "Étape %current% sur %total%"
         back: "Retour"
@@ -1354,6 +1373,12 @@ email:
         subject: "Nouvelle ronde - %tournament%"
         body: "Une nouvelle ronde vient de commencer. Consultez vos pairings."
 
+    tournament_message:
+        intro: "%sender% vous écrit au sujet du tournoi %tournament% :"
+        view_tournament: "Voir le tournoi"
+        can_reply: "Vous pouvez répondre à cet email pour écrire à son expéditeur."
+        why: "Vous recevez cet email car vous êtes inscrit à ce tournoi. Vous pouvez désactiver les emails dans vos préférences de notification."
+
     password_reset:
         subject: "Réinitialisation de votre mot de passe"
         body: "Cliquez sur le lien ci-dessous pour réinitialiser votre mot de passe."
@@ -1404,6 +1429,7 @@ flash:
         alert_check_complete: "Vérification terminée. Aucun problème détecté."
         message_sent: "Message envoyé à %count% organisateur(s)."
         message_sent_to_user: "Message envoyé à %pseudo%."
+        tournament_message_sent: "Message en cours d'envoi à %count% joueur.|Message en cours d'envoi à %count% joueurs."
         registrations_closed: "Les inscriptions sont fermées."
         registrations_reopened: "Les inscriptions sont réouvertes."
         checkin_success: "Votre présence a été confirmée !"
@@ -1418,6 +1444,9 @@ flash:
         player_registration_updated: "L'inscription de %s a été mise à jour."
 
     error:
+        tournament_message:
+            limit_reached: "Limite atteinte : %limit% messages par tournoi et par 24 heures."
+            no_recipient: "Aucun joueur inscrit ne peut recevoir d'email."
         tournament_not_found: "Tournoi introuvable."
         registration_failed: "Échec de l'inscription."
         unregistration_failed: "Échec de la désinscription."
@@ -1782,6 +1811,7 @@ legal:
             account: "Gestion de votre compte utilisateur"
             tournament: "Gestion des tournois et inscriptions"
             notifications: "Envoi de notifications (rappels, résultats)"
+            organizer_messages: "Messages de l'organisateur aux joueurs inscrits, au sujet du tournoi"
             security: "Sécurité et prévention des fraudes"
             basis_contract: "Exécution du contrat"
             basis_consent: "Consentement"

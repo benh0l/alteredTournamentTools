@@ -34,5 +34,8 @@ framework:
             # Tournament notification messages (FR64-FR67)
             App\Message\SendTournamentReminderMessage: async
 
+            # Organizer's email to the players of a tournament
+            App\Message\SendTournamentPlayerEmailMessage: async
+
             # Admin messaging (FR71)
             App\Message\SendAdminEmailMessage: async

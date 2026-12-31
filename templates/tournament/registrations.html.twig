@@ -31,6 +31,13 @@
                 {{ 'tournament.registrations.export_csv'|trans }}
             </a>
 
+            {# Email Players Button #}
+            <a href="{{ path('tournament_messages', {'id': tournament.id}) }}"
+               class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition">
+                {{ ux_icon('lucide:mail', {class: 'w-4 h-4 inline mr-1'}) }}
+                {{ 'tournament.messages.title'|trans }}
+            </a>
+
             {# Import Button #}
             {% if (tournament.isPublished or tournament.isOngoing) and not tournament.teamTournament %}
                 <a href="{{ path('tournament_import', {'id': tournament.id}) }}"

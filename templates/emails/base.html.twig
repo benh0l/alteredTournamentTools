@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app.request.locale }}">
+<html lang="{{ app.request.locale|default('fr') }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -67,7 +67,7 @@
 
         <div class="footer">
             <p>&copy; {{ 'now'|date('Y') }} Altered Tournament Tools</p>
-            <p>{{ 'email.common.do_not_reply'|trans }}</p>
+            <p>{% block reply_notice %}{{ 'email.common.do_not_reply'|trans }}{% endblock %}</p>
             {% block footer_extra %}{% endblock %}
         </div>
     </div>
