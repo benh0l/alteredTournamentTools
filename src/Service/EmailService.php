@@ -77,7 +77,7 @@ final class EmailService
     public function sendPasswordReset(User $user, string $token): void
     {
         $resetUrl = $this->urlGenerator->generate(
-            'app_reset_password',
+            'app_reset_password_token',
             ['token' => $token],
             UrlGeneratorInterface::ABSOLUTE_URL,
         );

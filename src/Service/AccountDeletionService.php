@@ -11,6 +11,7 @@ use App\Repository\ContactReportRepository;
 use App\Repository\RegistrationRepository;
 use App\Repository\ResetPasswordRequestRepository;
 use App\Repository\TournamentMatchRepository;
+use App\Repository\TournamentMessageRepository;
 use App\Repository\TournamentRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -24,6 +25,7 @@ final class AccountDeletionService
         private readonly TournamentRepository $tournamentRepository,
         private readonly TournamentMatchRepository $matchRepository,
         private readonly ContactReportRepository $contactReportRepository,
+        private readonly TournamentMessageRepository $tournamentMessageRepository,
         private readonly LoggerInterface $logger,
     ) {
     }
@@ -133,6 +135,7 @@ final class AccountDeletionService
             'tournaments_organized' => $this->getTournamentsData($user),
             'match_history' => $this->getMatchHistoryData($user),
             'contact_reports' => $this->getContactReportsData($user),
+            'tournament_messages_sent' => $this->getTournamentMessagesData($user),
             'exported_at' => (new \DateTimeImmutable())->format('c'),
         ];
     }
@@ -238,6 +241,28 @@ final class AccountDeletionService
                 'page_url' => $report->getPageUrl(),
                 'status' => $report->getStatus()->value,
                 'created_at' => $report->getCreatedAt()->format('c'),
+            ];
+        }
+
+        return $data;
+    }
+
+    /**
+     * Get the emails the user sent to players as an organizer.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function getTournamentMessagesData(User $user): array
+    {
+        $data = [];
+
+        foreach ($this->tournamentMessageRepository->findBy(['sender' => $user], ['sentAt' => 'DESC']) as $message) {
+            $data[] = [
+                'tournament' => $message->getTournament()->getName(),
+                'subject' => $message->getSubject(),
+                'body' => $message->getBody(),
+                'recipient_count' => $message->getRecipientCount(),
+                'sent_at' => $message->getSentAt()->format('c'),
             ];
         }
 

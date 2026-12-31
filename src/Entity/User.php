@@ -23,6 +23,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[UniqueEntity(fields: ['pseudo'], message: 'Ce pseudo est deja utilise')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
+    /** Domain of the generated addresses of guests who have no email. */
+    public const PLACEHOLDER_EMAIL_DOMAIN = '@tournament.local';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: 'integer')]
@@ -350,6 +353,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->isVerified = $isVerified;
 
         return $this;
+    }
+
+    /**
+     * Whether emails can reach this user. Guests imported with their own address have one,
+     * guests added by name only have a generated placeholder.
+     */
+    public function hasRealEmail(): bool
+    {
+        return !str_ends_with(strtolower($this->email), self::PLACEHOLDER_EMAIL_DOMAIN);
     }
 
     public function isGuest(): bool

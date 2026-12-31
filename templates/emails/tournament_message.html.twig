@@ -1,0 +1,29 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block title %}{{ message.subject }}{% endblock %}
+
+{% block content %}
+<h2 style="color: #1a56db; margin-bottom: 20px;">{{ message.subject }}</h2>
+
+<p style="font-size: 16px; color: #4a5568; margin-bottom: 20px;">
+    {{ 'email.common.greeting'|trans({'%name%': player.displayName}) }}
+</p>
+
+<p style="font-size: 16px; color: #4a5568; margin-bottom: 20px;">
+    {{ 'email.tournament_message.intro'|trans({'%sender%': message.sender ? message.sender.displayName : 'Altered Tournament Tools', '%tournament%': message.tournament.name}) }}
+</p>
+
+<div style="background-color: #f7fafc; border-radius: 8px; padding: 20px; margin-bottom: 20px; border-left: 4px solid #1a56db; color: #333333;">
+    {{ message.body|nl2br }}
+</div>
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{{ tournamentUrl }}" class="button" style="display: inline-block; background-color: #1a56db; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">
+        {{ 'email.tournament_message.view_tournament'|trans }}
+    </a>
+</div>
+{% endblock %}
+
+{% block reply_notice %}{{ (canReply ? 'email.tournament_message.can_reply' : 'email.common.do_not_reply')|trans }}{% endblock %}
+
+{% block footer_extra %}<p>{{ 'email.tournament_message.why'|trans }}</p>{% endblock %}

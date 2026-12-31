@@ -25,7 +25,8 @@ final class RegistrationEmailService
     }
 
     /**
-     * Send the confirmation email to every member of the registration (both teammates in 2v2).
+     * Send the confirmation email to every member of the registration (both teammates in 2v2),
+     * except guests without a real address.
      */
     public function sendConfirmationEmail(Registration $registration): void
     {
@@ -44,6 +45,10 @@ final class RegistrationEmailService
         );
 
         foreach ($registration->getMembers() as $player) {
+            if (!$player->hasRealEmail()) {
+                continue;
+            }
+
             $teammates = array_values(array_filter(
                 $registration->getMembers(),
                 static fn (User $member): bool => $member !== $player,
