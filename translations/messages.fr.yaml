@@ -1348,30 +1348,81 @@ email:
         footer: "L'équipe Altered Tournament Tools"
         do_not_reply: "Ceci est un email automatique, merci de ne pas y répondre."
 
+    tournament_details: "Détails du tournoi"
+    location: "Localisation"
+    view_on_maps: "Voir sur Google Maps"
+    organizer_contact: "Contact de l'organisateur"
+    add_to_calendar: "Ajouter au calendrier"
+    view_tournament: "Voir le tournoi"
+    tip: "Conseil"
+    cannot_participate: "Vous ne pouvez plus participer ?"
+    cancel_registration: "Annuler mon inscription"
+    essential_info: "Informations essentielles"
+    start_time: "Heure de début"
+    see_organizer: "Voir avec l'organisateur"
+    venue_address: "Adresse du tournoi"
+    open_google_maps: "Ouvrir dans Google Maps"
+    open_osm: "Ouvrir dans OpenStreetMap"
+    search_google_maps: "Rechercher sur Google Maps"
+    reminder: "Rappel"
+
     welcome:
         subject: "Bienvenue sur Altered Tournament Tools !"
         body: "Votre compte a été créé avec succès. Vous pouvez maintenant vous inscrire aux tournois et organiser les vôtres."
+        can_now: "Vous pouvez maintenant :"
+        feature_1: "Participer à des tournois de cartes Altered"
+        feature_2: "Suivre vos résultats et classements"
+        feature_3: "Organiser vos propres tournois"
+        start_button: "Commencer"
+        see_you: "À bientôt sur les tables de jeu !"
 
     registration_confirmation:
         subject: "Inscription confirmée - %tournament%"
         body: "Votre inscription au tournoi %tournament% a été confirmée."
         teammate: "Coéquipier"
+        title: "Inscription confirmée !"
+        tournament_details: "Détails du tournoi"
+        your_registration: "Votre inscription"
+        registration_date: "Date d'inscription"
+        decklist: "Decklist"
+        view_decklist: "Voir ma decklist"
+        organizer_contact: "Contact de l'organisateur"
+        view_tournament: "Voir le tournoi"
+        cannot_participate: "Vous ne pouvez plus participer ?"
+        cancel_registration: "Annuler mon inscription"
 
     registration_removal:
         subject: "Inscription annulée - %tournament%"
         body: "Votre inscription au tournoi %tournament% a été annulée."
+        title: "Inscription retirée"
+        reason: "Motif indiqué"
+        if_error: "Si vous pensez qu'il s'agit d'une erreur, nous vous invitons à contacter l'organisateur du tournoi."
+        view_tournament: "Voir le tournoi"
+        browse_other: "Vous pouvez toujours consulter les autres tournois disponibles sur notre plateforme."
 
     tournament_reminder_d1:
         subject: "Rappel : Tournoi %tournament% demain !"
         body: "Le tournoi %tournament% aura lieu demain. N'oubliez pas de préparer votre deck !"
+        title: "Rappel : tournoi demain !"
+        tip: "Pensez à préparer votre deck et à vérifier votre liste de cartes sur Altered.gg avant le tournoi !"
 
     tournament_reminder_h1:
         subject: "Rappel : Tournoi %tournament% dans 1 heure !"
         body: "Le tournoi %tournament% commence dans 1 heure. Rendez-vous sur place !"
+        title: "Le tournoi commence dans 1 heure !"
+        tip: "N'oubliez pas d'apporter votre deck et votre bonne humeur !"
 
     round_start:
         subject: "Nouvelle ronde - %tournament%"
         body: "Une nouvelle ronde vient de commencer. Consultez vos pairings."
+        title: "La ronde %round% a commencé !"
+        your_match: "Votre match"
+        go_to_table: "Rendez-vous à votre table pour affronter votre adversaire !"
+        check_pairings: "Consultez vos appariements sur la page du tournoi."
+        round_info: "Informations de la ronde"
+        match_format: "Format de match"
+        view_pairings: "Voir mes appariements"
+        submit_reminder: "Pensez à soumettre vos résultats à la fin du match pour que la ronde suivante puisse commencer !"
 
     tournament_message:
         intro: "%sender% vous écrit au sujet du tournoi %tournament% :"
@@ -1379,15 +1430,32 @@ email:
         can_reply: "Vous pouvez répondre à cet email pour écrire à son expéditeur."
         why: "Vous recevez cet email car vous êtes inscrit à ce tournoi. Vous pouvez désactiver les emails dans vos préférences de notification."
 
+    player_dropped:
+        subject: "Retrait du tournoi - %tournament%"
+        title: "Retrait du tournoi"
+        body: "Nous vous informons que l'organisateur vous a retiré du tournoi « %tournament% »."
+        reason: "Motif indiqué"
+        consequences: "Conséquences du retrait :"
+        consequence_pairing: "Vous ne serez plus apparié pour les rondes suivantes"
+        consequence_topcut: "Vous ne pourrez pas vous qualifier pour le top cut"
+        consequence_standings: "Vos points acquis restent dans le classement"
+        contact: "Si vous avez des questions, veuillez contacter l'organisateur du tournoi."
+        thanks: "Merci d'avoir participé et bonne chance pour vos prochains tournois !"
+
     password_reset:
         subject: "Réinitialisation de votre mot de passe"
         body: "Cliquez sur le lien ci-dessous pour réinitialiser votre mot de passe."
         link_text: "Réinitialiser mon mot de passe"
         expiry: "Ce lien expire dans 1 heure."
+        click_below: "Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe :"
+        if_not_requested: "Si vous n'avez pas demandé cette réinitialisation, ignorez simplement cet email. Votre mot de passe restera inchangé."
+        copy_link: "Si le bouton ne fonctionne pas, copiez et collez ce lien dans votre navigateur :"
 
     password_changed:
         subject: "Mot de passe modifié"
         body: "Votre mot de passe a été modifié avec succès."
+        if_not_you: "Si vous n'êtes pas à l'origine de ce changement, veuillez nous contacter immédiatement."
+        security_notice: "Pour votre sécurité, nous vous informons de chaque modification du mot de passe de votre compte."
 
     notification:
         subject:

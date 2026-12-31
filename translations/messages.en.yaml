@@ -1345,30 +1345,81 @@ email:
         footer: "The Altered Tournament Tools Team"
         do_not_reply: "This is an automated email, please do not reply."
 
+    tournament_details: "Tournament details"
+    location: "Location"
+    view_on_maps: "View on Google Maps"
+    organizer_contact: "Organizer contact"
+    add_to_calendar: "Add to calendar"
+    view_tournament: "View the tournament"
+    tip: "Tip"
+    cannot_participate: "Can't attend anymore?"
+    cancel_registration: "Cancel my registration"
+    essential_info: "Essential information"
+    start_time: "Start time"
+    see_organizer: "Ask the organizer"
+    venue_address: "Venue address"
+    open_google_maps: "Open in Google Maps"
+    open_osm: "Open in OpenStreetMap"
+    search_google_maps: "Search on Google Maps"
+    reminder: "Reminder"
+
     welcome:
         subject: "Welcome to Altered Tournament Tools!"
         body: "Your account has been created successfully. You can now register for tournaments and organize your own."
+        can_now: "You can now:"
+        feature_1: "Take part in Altered card tournaments"
+        feature_2: "Follow your results and standings"
+        feature_3: "Organize your own tournaments"
+        start_button: "Get started"
+        see_you: "See you at the tables!"
 
     registration_confirmation:
         subject: "Registration confirmed - %tournament%"
         body: "Your registration for %tournament% has been confirmed."
         teammate: "Teammate"
+        title: "Registration confirmed!"
+        tournament_details: "Tournament details"
+        your_registration: "Your registration"
+        registration_date: "Registration date"
+        decklist: "Decklist"
+        view_decklist: "View my decklist"
+        organizer_contact: "Organizer contact"
+        view_tournament: "View the tournament"
+        cannot_participate: "Can't attend anymore?"
+        cancel_registration: "Cancel my registration"
 
     registration_removal:
         subject: "Registration cancelled - %tournament%"
         body: "Your registration for %tournament% has been cancelled."
+        title: "Registration removed"
+        reason: "Reason given"
+        if_error: "If you think this is a mistake, please contact the tournament organizer."
+        view_tournament: "View the tournament"
+        browse_other: "You can still browse the other tournaments available on our platform."
 
     tournament_reminder_d1:
         subject: "Reminder: %tournament% tomorrow!"
         body: "The %tournament% tournament will take place tomorrow. Don't forget to prepare your deck!"
+        title: "Reminder: tournament tomorrow!"
+        tip: "Remember to prepare your deck and check your card list on Altered.gg before the tournament!"
 
     tournament_reminder_h1:
         subject: "Reminder: %tournament% in 1 hour!"
         body: "The %tournament% tournament starts in 1 hour. See you there!"
+        title: "The tournament starts in 1 hour!"
+        tip: "Don't forget to bring your deck and your good mood!"
 
     round_start:
         subject: "New round - %tournament%"
         body: "A new round has just started. Check your pairings."
+        title: "Round %round% has started!"
+        your_match: "Your match"
+        go_to_table: "Go to your table to face your opponent!"
+        check_pairings: "Check your pairings on the tournament page."
+        round_info: "Round information"
+        match_format: "Match format"
+        view_pairings: "View my pairings"
+        submit_reminder: "Remember to submit your results at the end of the match so the next round can start!"
 
     tournament_message:
         intro: "%sender% is writing to you about the tournament %tournament%:"
@@ -1376,15 +1427,32 @@ email:
         can_reply: "You can reply to this email to write to its sender."
         why: "You are receiving this email because you are registered for this tournament. You can turn off emails in your notification preferences."
 
+    player_dropped:
+        subject: "Removed from tournament - %tournament%"
+        title: "Removed from the tournament"
+        body: "The organizer has removed you from the tournament \"%tournament%\"."
+        reason: "Reason given"
+        consequences: "What this means:"
+        consequence_pairing: "You will no longer be paired in the following rounds"
+        consequence_topcut: "You cannot qualify for the top cut"
+        consequence_standings: "The points you earned stay in the standings"
+        contact: "If you have any questions, please contact the tournament organizer."
+        thanks: "Thank you for taking part, and good luck in your next tournaments!"
+
     password_reset:
         subject: "Reset your password"
         body: "Click the link below to reset your password."
         link_text: "Reset my password"
         expiry: "This link expires in 1 hour."
+        click_below: "Click the button below to choose a new password:"
+        if_not_requested: "If you did not request this, simply ignore this email. Your password will remain unchanged."
+        copy_link: "If the button does not work, copy and paste this link into your browser:"
 
     password_changed:
         subject: "Password changed"
         body: "Your password has been changed successfully."
+        if_not_you: "If you did not make this change, please contact us immediately."
+        security_notice: "For your security, we notify you of every password change on your account."
 
     notification:
         subject:
