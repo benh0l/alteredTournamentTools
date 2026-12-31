@@ -689,7 +689,7 @@ tournament:
         reopen_registrations: "Reopen registrations"
         closed_message: "Registrations are currently closed."
         add_player_title: "Add a player manually"
-        search_label: "Search for a user (email or username)"
+        search_label: "Search for a user (username or full email address)"
         search_placeholder: "Type at least 2 characters..."
         no_user_found: "No user found for this search."
         select_btn: "Select"

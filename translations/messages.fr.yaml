@@ -692,7 +692,7 @@ tournament:
         reopen_registrations: "Rouvrir les inscriptions"
         closed_message: "Les inscriptions sont actuellement fermées."
         add_player_title: "Ajouter un joueur manuellement"
-        search_label: "Rechercher un utilisateur (email ou pseudo)"
+        search_label: "Rechercher un utilisateur (pseudo ou adresse email complète)"
         search_placeholder: "Tapez au moins 2 caractères..."
         no_user_found: "Aucun utilisateur trouvé pour cette recherche."
         select_btn: "Sélectionner"

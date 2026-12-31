@@ -182,7 +182,28 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     }
 
     /**
+     * Search open to non-admin users: part of a pseudo, or a complete email address.
+     * Never match part of an address, which would let anyone guess or list addresses.
+     *
+     * @return User[]
+     */
+    public function searchPlayers(string $query, int $limit = 10): array
+    {
+        $query = trim($query);
+
+        return $this->createQueryBuilder('u')
+            ->where('LOWER(u.pseudo) LIKE LOWER(:pseudo) OR LOWER(u.email) = LOWER(:email)')
+            ->setParameter('pseudo', '%' . addcslashes($query, '%_\\') . '%')
+            ->setParameter('email', $query)
+            ->orderBy('u.pseudo', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * Search users with filters for admin management (FR74).
+     * Matches parts of email addresses: admin only, use searchPlayers() elsewhere.
      *
      * @return array{users: User[], total: int}
      */

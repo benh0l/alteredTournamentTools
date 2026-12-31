@@ -224,9 +224,7 @@ final class TournamentRegistrationsController extends AbstractController
             return new JsonResponse(['users' => []]);
         }
 
-        // Search users by email or pseudo
-        $result = $this->userRepository->searchUsers($query, null, 1, 10);
-        $users = $result['users'];
+        $users = $this->userRepository->searchPlayers($query);
 
         // Filter out already registered users
         $registeredPlayerIds = [];
@@ -244,7 +242,6 @@ final class TournamentRegistrationsController extends AbstractController
         $data = array_map(fn (User $user) => [
             'id' => $user->getId(),
             'pseudo' => $user->getPseudo(),
-            'email' => $user->getEmail(),
         ], array_values($availableUsers));
 
         return new JsonResponse(['users' => $data]);

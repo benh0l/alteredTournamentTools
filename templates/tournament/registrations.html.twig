@@ -192,7 +192,6 @@
                                 </div>
                                 <div class="ml-3">
                                     <div class="text-sm font-medium theme-text-primary" id="selected-user-pseudo">-</div>
-                                    <div class="text-sm theme-text-muted" id="selected-user-email">-</div>
                                 </div>
                             </div>
                             <button type="button"
@@ -894,7 +893,6 @@
             const selectedUserId = document.getElementById('selected-user-id');
             const selectedUserInitial = document.getElementById('selected-user-initial');
             const selectedUserPseudo = document.getElementById('selected-user-pseudo');
-            const selectedUserEmail = document.getElementById('selected-user-email');
             const clearSelection = document.getElementById('clear-selection');
 
             let searchTimeout = null;
@@ -992,7 +990,6 @@
                             </div>
                             <div class="ml-3">
                                 <div class="text-sm font-medium theme-text-primary">${user.pseudo}</div>
-                                <div class="text-sm theme-text-muted">${user.email}</div>
                             </div>
                         </div>
                         <button type="button" class="text-green-600 hover:text-green-700 text-sm font-medium">
@@ -1015,7 +1012,6 @@
                 if (selectedUserId) selectedUserId.value = user.id;
                 if (selectedUserInitial) selectedUserInitial.textContent = user.pseudo.charAt(0).toUpperCase();
                 if (selectedUserPseudo) selectedUserPseudo.textContent = user.pseudo;
-                if (selectedUserEmail) selectedUserEmail.textContent = user.email;
 
                 if (searchResults) searchResults.classList.add('hidden');
                 if (searchInput) searchInput.value = '';
