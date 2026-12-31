@@ -185,6 +185,11 @@ class NotificationService
      */
     private function isNotificationEnabledForUser(User $user, string $preferenceKey): bool
     {
+        // Guests added by name only have a placeholder address
+        if (!$user->hasRealEmail()) {
+            return false;
+        }
+
         // Check if type is enabled
         if (!$user->isNotificationEnabled($preferenceKey)) {
             return false;

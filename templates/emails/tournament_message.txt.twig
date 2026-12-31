@@ -1,0 +1,21 @@
+{% extends 'emails/base.txt.twig' %}
+
+{% block content %}
+{{ 'email.common.greeting'|trans({'%name%': player.displayName}) }}
+
+{{ 'email.tournament_message.intro'|trans({'%sender%': message.sender ? message.sender.displayName : 'Altered Tournament Tools', '%tournament%': message.tournament.name}) }}
+
+---
+{{ message.subject }}
+---
+{{ message.body }}
+
+---
+{{ 'email.tournament_message.view_tournament'|trans }}: {{ tournamentUrl }}
+{% endblock %}
+
+{% block reply_notice %}{{ (canReply ? 'email.tournament_message.can_reply' : 'email.common.do_not_reply')|trans }}{% endblock %}
+
+{% block footer_extra %}
+{{ 'email.tournament_message.why'|trans }}
+{% endblock %}

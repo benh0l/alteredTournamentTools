@@ -290,10 +290,9 @@ final class ProfileController extends AbstractController
             return new JsonResponse([]);
         }
 
-        $result = $userRepository->searchUsers($query, null, 1, 10);
         $users = [];
 
-        foreach ($result['users'] as $user) {
+        foreach ($userRepository->searchPlayers($query) as $user) {
             // Exclude current user and guest accounts from search
             if ($user->getId() === $currentUser->getId() || $user->isGuest()) {
                 continue;
