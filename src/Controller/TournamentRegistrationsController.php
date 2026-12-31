@@ -194,6 +194,10 @@ final class TournamentRegistrationsController extends AbstractController
             // Send removal notification email to every member (async)
             if ($this->messageBus !== null) {
                 foreach ($members as $member) {
+                    if (!$member->hasRealEmail()) {
+                        continue;
+                    }
+
                     $this->messageBus->dispatch(new SendRegistrationRemovalMessage(
                         $member->getEmail(),
                         $member->getPseudo(),
@@ -470,7 +474,7 @@ final class TournamentRegistrationsController extends AbstractController
         $uuid = Uuid::v4()->toRfc4122();
 
         $guestUser = new User();
-        $guestUser->setEmail('guest-' . $uuid . '@tournament.local');
+        $guestUser->setEmail('guest-' . $uuid . User::PLACEHOLDER_EMAIL_DOMAIN);
         $guestUser->setPseudo('guest_' . substr($uuid, 0, 8));
         $guestUser->setName($name);
         // Set unusable password (random UUID hashed) - prevents login while maintaining security

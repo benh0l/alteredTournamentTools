@@ -42,6 +42,10 @@ final class PlayerDroppedSubscriber implements EventSubscriberInterface
 
         // In 2v2 the whole team is dropped: notify every member
         foreach ($registration->getMembers() as $player) {
+            if (!$player->hasRealEmail()) {
+                continue;
+            }
+
             $this->logger->info('Player dropped by organizer, sending notification', [
                 'player_id' => $player->getId(),
                 'tournament_id' => $tournament->getId(),
